@@ -1,0 +1,10 @@
+# Blueprint opcional de Render (solo WAN). Un unico servicio hace de SITIO WEB y de SERVIDOR DE PARTIDAS.
+# Si prefieres el metodo manual, usa los mismos valores en el formulario (ver documentos/Tutorial_Despliegue.md).
+services:
+  - type: web
+    name: tictactoe3d
+    runtime: python
+    plan: free
+    buildCommand: pip install -r WAN/requirements.txt
+    startCommand: python WAN/arrancar.py
+    healthCheckPath: /salud

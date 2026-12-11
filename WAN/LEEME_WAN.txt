@@ -1,0 +1,12 @@
+MODO WAN (Internet, otras redes, gratis con Render)
+===================================================
+Resumen (la guia completa con capturas de pantalla en texto esta en documentos\Tutorial_Despliegue.md):
+1) Sube esta carpeta a un repositorio PUBLICO de GitHub (no contiene claves).
+2) En render.com: New + > Web Service > tu repositorio > Language: Python 3 > Instance Type: Free
+     Build Command: pip install -r WAN/requirements.txt
+     Start Command: python WAN/arrancar.py
+3) Abre la URL que te da Render: ES EL JUEGO (la pagina y el servidor salen del mismo servicio).
+   /salud debe responder "Servidor TicTacToe3D activo".
+4) Pasale la URL a tu rival. Los dos escriben nombre y la misma sala.
+Notas: el plan gratis duerme tras ~15 min sin uso (la primera visita tarda ~1 min) y su disco es temporal:
+el historial y la clasificacion se borran cuando el servicio se reinicia o se vuelve a desplegar.

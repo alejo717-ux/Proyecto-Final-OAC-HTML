@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicTacToe3D</title>
+<link rel="icon" type="image/svg+xml" href="imagenes/logo.svg">
+<link rel="icon" type="image/x-icon" href="imagenes/logo.ico">
+<link rel="stylesheet" href="estilos/clasico.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== MENÚ (ventana con pestañas) ===================== -->
+  <div id="f_menu">
+    <div class="ventana">
+      <div class="barra-titulo">
+        <img src="imagenes/logo.png" alt="" width="28" height="28">
+        <span class="f16 negrita">TICTACTOE3D</span>
+        <span class="f11 sub-titulo">Tablero 4 x 4 x 4 · gana quien alinee 4</span>
+      </div>
+
+      <div class="cuerpo">
+        <!-- barra de conexión: sirve para todas las pestañas en línea -->
+        <div class="conexion">
+          <label class="f12" for="var_nombre">Jugador</label>
+          <input class="f12" id="var_nombre" maxlength="16" autocomplete="off" style="max-width:calc(var(--k)*150px)">
+          <label class="f12" for="var_servidor">Servidor</label>
+          <input class="f12" id="var_servidor" autocomplete="off" spellcheck="false">
+          <button class="btn f12" id="btn_conectar">Conectar</button>
+          <span class="f11" id="lbl_conexion"><span class="lampara" id="lampara"></span><span id="txt_conexion">Sin conexión</span></span>
+        </div>
+
+        <div class="pestanas" role="tablist">
+          <button class="pestana f13 activa" role="tab" data-p="jugar">Jugar</button>
+          <button class="pestana f13" role="tab" data-p="buscar">Buscar partidas</button>
+          <button class="pestana f13" role="tab" data-p="servidores">Servidores</button>
+          <button class="pestana f13" role="tab" data-p="historial">Historial</button>
+          <button class="pestana f13" role="tab" data-p="ranking">Clasificación</button>
+        </div>
+
+        <div class="paneles">
+          <!-- ---------- Jugar ---------- -->
+          <div class="panel" id="p_jugar">
+            <div class="dos-cajas">
+              <fieldset>
+                <legend class="f13 negrita">Sin conexión</legend>
+                <div class="fila"><label class="f12" for="sel_nivel">Dificultad del Bot</label>
+                  <select class="f12" id="sel_nivel"><option value="facil">Fácil</option><option value="medio">Medio</option><option value="dificil">Difícil</option></select></div>
+                <button class="btn f14 ancho" id="btn_bot">Jugar contra el Bot</button>
+                <button class="btn f14 ancho" id="btn_local">Dos jugadores en este equipo</button>
+              </fieldset>
+              <fieldset>
+                <legend class="f13 negrita">En línea (LAN / WAN)</legend>
+                <div class="fila"><label class="f12" for="var_sala">Sala</label>
+                  <input class="f12" id="var_sala" maxlength="20" autocomplete="off" spellcheck="false"></div>
+                <button class="btn f14 ancho" id="btn_entrar">Entrar a la sala como jugador</button>
+                <button class="btn f14 ancho" id="btn_mirar">Mirar la sala como espectador</button>
+                <button class="btn f14 ancho" id="btn_rapida">Partida rápida</button>
+              </fieldset>
+            </div>
+            <div class="f11 gris" id="lbl_compartir"></div>
+          </div>
+
+          <!-- ---------- Buscar partidas ---------- -->
+          <div class="panel" id="p_buscar" hidden>
+            <div class="fila-herramientas">
+              <label class="f12" for="filtro_salas">Buscar</label>
+              <input class="f12" id="filtro_salas" placeholder="nombre de sala o de jugador" autocomplete="off">
+              <button class="btn f12" id="btn_actualizar_salas">Actualizar</button>
+            </div>
+            <div class="tabla-caja"><table class="tabla"><thead><tr><th>Sala</th><th>Estado</th><th>Jugadores</th><th>Mirando</th></tr></thead><tbody id="tb_salas"></tbody></table></div>
+            <div class="fila-botones">
+              <button class="btn f13" id="btn_unirme" disabled>Unirme</button>
+              <button class="btn f13" id="btn_ver" disabled>Mirar</button>
+              <button class="btn f13" id="btn_rapida2">Partida rápida</button>
+            </div>
+          </div>
+
+          <!-- ---------- Servidores ---------- -->
+          <div class="panel" id="p_servidores" hidden>
+            <div class="fila-herramientas">
+              <input class="f12" id="nuevo_servidor" placeholder="192.168.1.20:8765  o  mi-juego.onrender.com" autocomplete="off" spellcheck="false">
+              <button class="btn f12" id="btn_agregar_serv">Agregar</button>
+              <button class="btn f12" id="btn_probar_todos">Probar todos</button>
+            </div>
+            <div class="tabla-caja"><table class="tabla"><thead><tr><th>Dirección</th><th>Estado</th><th>Ping</th><th>Salas</th><th>En línea</th></tr></thead><tbody id="tb_serv"></tbody></table></div>
+            <div class="fila-botones">
+              <button class="btn f13" id="btn_usar_serv" disabled>Usar este servidor</button>
+              <button class="btn f13" id="btn_quitar_serv" disabled>Quitar de la lista</button>
+            </div>
+            <div class="f11 gris">Un servidor de Render gratis puede tardar ~1 minuto en despertar la primera vez.</div>
+          </div>
+
+          <!-- ---------- Historial ---------- -->
+          <div class="panel" id="p_historial" hidden>
+            <div class="fila-herramientas"><span class="f13 negrita">Partidas del servidor</span>
+              <button class="btn f12" id="btn_actualizar_hist">Actualizar</button></div>
+            <div class="tabla-caja corta"><table class="tabla"><thead><tr><th>Fecha</th><th>Sala</th><th>X</th><th>O</th><th>Resultado</th><th>Jugadas</th></tr></thead><tbody id="tb_hist"></tbody></table></div>
+            <div class="fila-herramientas"><span class="f13 negrita">Mis partidas (este navegador)</span>
+              <button class="btn f12" id="btn_borrar_local">Borrar</button></div>
+            <div class="tabla-caja corta"><table class="tabla"><thead><tr><th>Fecha</th><th>Modo</th><th>Rival</th><th>Resultado</th></tr></thead><tbody id="tb_local"></tbody></table></div>
+          </div>
+
+          <!-- ---------- Clasificación ---------- -->
+          <div class="panel" id="p_ranking" hidden>
+            <div class="fila-herramientas"><span class="f12 gris">Victoria = 3 puntos · Empate = 1 · Derrota = 0</span>
+              <button class="btn f12" id="btn_actualizar_rank">Actualizar</button></div>
+            <div class="tabla-caja"><table class="tabla"><thead><tr><th>#</th><th>Jugador</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Pts</th></tr></thead><tbody id="tb_rank"></tbody></table></div>
+          </div>
+        </div>
+
+        <div class="f13 rojo centro" id="lbl_menu"></div>
+        <div class="pie-menu">
+          <button class="btn f12" id="m_pantalla">Pantalla completa (F11)</button>
+          <div class="centro"><div class="f12 negrita azul-marino" id="m_linea1"></div><div class="f11 gris" id="m_linea2"></div></div>
+          <button class="btn f12" id="m_salir">Salir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PANTALLA DE JUEGO (igual que el V4) ===================== -->
+  <div id="f_juego" hidden>
+    <!-- las 64 casillas se crean desde app.js, en una rejilla de 16 x 16 -->
+    <button class="btn pos f14" id="btn_menu"     style="left:1.875%;top:1.5625%;width:11.25%;height:5.625%">Menú</button>
+    <button class="btn pos f12" id="btn_pantalla" style="left:14.375%;top:1.5625%;width:23.75%;height:5.625%">Pantalla completa (F11)</button>
+    <button class="btn pos f14" id="btn_salir"    style="left:39.375%;top:1.5625%;width:11.25%;height:5.625%">Salir</button>
+    <div class="pos etq f14" id="lbl_info"     style="left:1.875%;top:8.75%"></div>
+    <div class="pos etq f11 gris" id="lbl_creditos" style="left:1.875%;top:14.0625%"></div>
+    <div class="pos etq f11 gris" id="lbl_profe"    style="left:1.875%;top:17.8125%"></div>
+    <div class="pos etq f11 azul-marino" id="lbl_espec" style="left:1.875%;top:22.1875%"></div>
+    <div class="pos etq f12 gris" id="lbl_casilla"  style="left:1.875%;top:28.4375%">Casilla elegida:</div>
+    <div class="pos etq f20 verde" id="lbl_x" style="left:1.875%;top:32.5%">X=</div>
+    <div class="pos etq f20 verde" id="lbl_y" style="left:15%;top:32.5%">Y=</div>
+    <div class="pos etq f20 verde" id="lbl_z" style="left:28.125%;top:32.5%">Z=</div>
+    <div class="pos etq f11 gris" id="lbl_ayuda" style="left:1.875%;top:53.75%">Niveles (Z):<br>0 = abajo, izq.<br>3 = arriba, der.</div>
+    <div class="pos etq f20 verde" id="lbl_estado" style="left:28.75%;top:75.625%"></div>
+    <div class="pos etq f20 verde" id="lbl_turno"  style="left:28.75%;top:81.25%"></div>
+    <div class="pos etq f13 verde-oscuro" id="lbl_host" style="left:28.75%;top:87.1875%"></div>
+    <button class="btn pos f15" id="btn_otra"       style="left:28.75%;top:91.875%;width:27.5%;height:6.25%" hidden>Jugar otra vez</button>
+    <button class="btn pos f15" id="btn_bot_espera" style="left:28.75%;top:91.875%;width:27.5%;height:6.25%" hidden>Retar al Bot</button>
+
+    <!-- chat de la sala (ocupa el rincón libre de abajo a la derecha; no tapa el tablero) -->
+    <div id="chat" hidden>
+      <div class="chat-cab f12 negrita" id="chat_cab">Chat de la sala</div>
+      <div id="chat_log" aria-live="polite"></div>
+      <form id="chat_form" autocomplete="off">
+        <input class="f12" id="chat_texto" maxlength="200" placeholder="Escribe un mensaje..." autocomplete="off">
+        <button class="btn f12" type="submit" id="chat_enviar">Enviar</button>
+      </form>
+    </div>
+
+    <!-- diálogo "Elegir ficha" -->
+    <div id="f_ov" hidden role="dialog" aria-modal="true" aria-labelledby="ov_titulo">
+      <div class="ov-barra f13 negrita">Elección de ficha</div>
+      <div class="ov-cuerpo">
+        <div class="f16 negrita azul-marino" id="ov_titulo"></div>
+        <div class="f12 gris" id="ov_sub"></div>
+        <div class="losetas" role="radiogroup" aria-label="Ficha">
+          <button type="button" class="loseta x" id="btn_ficha_x" role="radio" aria-checked="false">
+            <span class="letra">X</span><span class="f11 rot">Azul · abre la partida</span></button>
+          <button type="button" class="loseta o" id="btn_ficha_o" role="radio" aria-checked="false">
+            <span class="letra">O</span><span class="f11 rot">Roja · juega segunda</span></button>
+        </div>
+        <div class="f11 gris" id="ov_pie"></div>
+        <div class="ov-botones">
+          <button class="btn f13" id="ov_aceptar" disabled>Aceptar</button>
+          <button class="btn f13" id="ov_cancelar">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="despedida" hidden>
+    <div class="f20 negrita azul-marino">¡Hasta pronto!</div>
+    <div class="f13 gris">Ya puedes cerrar esta pestaña. Para volver a jugar, recarga la página.</div>
+  </div>
+</div>
+<script src="scripts/reglas.js"></script>
+<script src="scripts/enlace.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Este proyecto NO necesita instalar nada: el servidor usa solo la biblioteca estandar de Python (3.10 o superior).
+# Este archivo existe para que Render pueda ejecutar "pip install -r WAN/requirements.txt" sin errores.
+#
+# Solo para las pruebas automaticas (opcional):  pip install pytest playwright

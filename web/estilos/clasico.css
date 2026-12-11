@@ -1,0 +1,120 @@
+/* clasico.css - Apariencia plana tipo Tk (como el V4 y el código del profesor): gris #f0f0f0, relieves, Helvetica/Arial.
+   El TABLERO es idéntico al V4; el menú y el diálogo de elegir ficha tienen un diseño nuevo. */
+:root { --k: 1; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f0f0f0; color: #000;
+             font-family: Helvetica, Arial, sans-serif; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+#app { position: relative; width: 100vw; height: 100vh; }
+
+.f10{font-size:calc(var(--k)*13px)} .f11{font-size:calc(var(--k)*15px)} .f12{font-size:calc(var(--k)*16px)}
+.f13{font-size:calc(var(--k)*17px)} .f14{font-size:calc(var(--k)*19px)} .f15{font-size:calc(var(--k)*20px)}
+.f16{font-size:calc(var(--k)*21px)} .f20{font-size:calc(var(--k)*27px)} .f36{font-size:calc(var(--k)*48px)}
+.negrita{font-weight:bold} .gris{color:#4d4d4d} .azul{color:blue} .rojo{color:red} .verde{color:green}
+.verde-oscuro{color:#006400} .azul-marino{color:navy} .centro{text-align:center}
+
+.btn { font-family: Helvetica, Arial, sans-serif; background: #f0f0f0; color: #000; cursor: pointer;
+       border: 2px outset #f6f6f6; border-radius: 0; padding: .15em .6em; }
+.btn:active:not(:disabled) { border-style: inset; }
+.btn:disabled { color: #808080; cursor: default; }
+input, select { font-family: Arial, sans-serif; background: #fff; border: 2px inset #e0e0e0; border-radius: 0;
+                padding: .15em .3em; user-select: text; -webkit-user-select: text; color: #000; }
+input { width: 100%; }
+label { white-space: nowrap; }
+.ancho { width: 100%; margin-top: calc(var(--k) * 6px); }
+
+/* ============================ MENÚ ============================ */
+#f_menu { position: absolute; inset: 0; overflow: auto; }
+.ventana { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+           width: min(97vw, calc(var(--k) * 960px)); background: #f0f0f0; border: 3px outset #f6f6f6; }
+.barra-titulo { display: flex; align-items: center; gap: calc(var(--k) * 10px); background: navy; color: #fff;
+                padding: calc(var(--k) * 6px) calc(var(--k) * 12px); }
+.barra-titulo .sub-titulo { margin-left: auto; color: #cfd8ff; }
+.cuerpo { padding: calc(var(--k) * 10px) calc(var(--k) * 14px) calc(var(--k) * 10px); }
+
+.conexion { display: flex; align-items: center; gap: calc(var(--k) * 8px); margin-bottom: calc(var(--k) * 10px); }
+.conexion input { flex: 1 1 0; min-width: 0; }
+.lampara { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: #999; border: 1px solid #555;
+           margin-right: .4em; vertical-align: -.05em; }
+.lampara.on { background: #2db32d; } .lampara.espera { background: #e6a700; } .lampara.mal { background: #d11; }
+#lbl_conexion { white-space: nowrap; min-width: calc(var(--k) * 150px); }
+
+.pestanas { display: flex; gap: 2px; padding-left: 4px; position: relative; z-index: 1; }
+.pestana { font-family: inherit; background: #dcdcdc; color: #000; border: 2px outset #f6f6f6; border-bottom: 0;
+           padding: .25em .9em; cursor: pointer; border-radius: 0; }
+.pestana.activa { background: #f0f0f0; font-weight: bold; padding-bottom: .4em; margin-top: -3px; }
+.paneles { border: 2px groove #e8e8e8; padding: calc(var(--k) * 12px); margin-top: -2px; background: #f0f0f0;
+           height: calc(var(--k) * 330px); overflow: auto; }
+.panel { display: flex; flex-direction: column; gap: calc(var(--k) * 8px); height: 100%; }
+
+.dos-cajas { display: flex; gap: calc(var(--k) * 18px); align-items: stretch; }
+fieldset { flex: 1 1 0; border: 2px groove #e8e8e8; margin: 0; padding: calc(var(--k) * 8px) calc(var(--k) * 14px) calc(var(--k) * 12px); min-width: 0; }
+legend { color: navy; padding: 0 .4em; }
+.fila { display: flex; align-items: center; gap: calc(var(--k) * 8px); }
+.fila select, .fila input { flex: 1 1 0; min-width: 0; }
+.fila-herramientas { display: flex; align-items: center; gap: calc(var(--k) * 8px); }
+.fila-herramientas input { flex: 1 1 0; }
+.fila-botones { display: flex; gap: calc(var(--k) * 8px); }
+
+.tabla-caja { background: #fff; border: 2px inset #e0e0e0; overflow: auto; flex: 1 1 auto; min-height: calc(var(--k) * 90px); }
+.tabla-caja.corta { min-height: calc(var(--k) * 60px); }
+.tabla { width: 100%; border-collapse: collapse; font-size: calc(var(--k) * 15px); }
+.tabla th { position: sticky; top: 0; background: #f0f0f0; border: 1px outset #f6f6f6; text-align: left; padding: .2em .5em; font-weight: bold; }
+.tabla td { padding: .2em .5em; border-bottom: 1px solid #eee; white-space: nowrap; }
+.tabla tbody tr { cursor: default; }
+.tabla tbody tr.sel td { background: navy; color: #fff; }
+.tabla tbody tr.yo td { font-weight: bold; color: navy; }
+.tabla tbody tr.yo.sel td { color: #fff; }
+.tabla td.vacio { color: #4d4d4d; text-align: center; padding: 1.2em; white-space: normal; }
+.tabla td.ok { color: green; } .tabla td.mal { color: #c00; } .tabla td.esp { color: #b36b00; }
+.tabla tr.sel td.ok, .tabla tr.sel td.mal, .tabla tr.sel td.esp { color: #fff; }
+
+#lbl_menu { min-height: 1.5em; margin-top: calc(var(--k) * 6px); }
+.pie-menu { display: flex; justify-content: space-between; align-items: center; margin-top: calc(var(--k) * 6px); }
+
+/* ============================ JUEGO (igual que el V4) ============================ */
+#f_juego { position: absolute; inset: 0; }
+.pos { position: absolute; }
+.etq { white-space: nowrap; line-height: 1.2; }
+.celda { position: absolute; width: 6.25%; height: 6.25%; padding: 0; background: #fff; font-family: Arial, sans-serif;
+         font-size: calc(var(--k) * 20px); border: 2px outset #f2f2f2; line-height: 1; }
+.celda.x { color: blue; } .celda.o { color: red; }
+.celda.gana { color: yellow; background: red; }
+.solo-ver .celda { cursor: default; }
+
+/* chat: rincón libre abajo a la derecha */
+#chat { position: absolute; left: 58%; top: 53%; width: 40%; height: 45%; display: flex; flex-direction: column;
+        background: #f0f0f0; border: 2px groove #e8e8e8; z-index: 5; }
+.chat-cab { background: navy; color: #fff; padding: .15em .5em; }
+#chat_log { flex: 1 1 auto; overflow-y: auto; background: #fff; border: 2px inset #e0e0e0; margin: 3px; padding: 3px 5px;
+            font-size: calc(var(--k) * 14px); user-select: text; -webkit-user-select: text; }
+#chat_log .msg { margin: 1px 0; word-break: break-word; }
+#chat_log .hora { color: #888; margin-right: .4em; }
+#chat_log .autor { font-weight: bold; }
+#chat_log .autor.x { color: blue; } #chat_log .autor.o { color: red; } #chat_log .autor.esp { color: #666; font-style: italic; }
+#chat_log .sis { color: #555; font-style: italic; }
+#chat_form { display: flex; gap: 4px; margin: 0 3px 3px; }
+#chat_form input { flex: 1 1 0; }
+
+/* diálogo de elegir ficha (diseño nuevo): ventana con barra de título y dos losetas */
+#f_ov { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #f0f0f0;
+        border: 3px outset #f6f6f6; z-index: 20; width: min(94%, calc(var(--k) * 520px)); box-shadow: 6px 6px 0 rgba(0,0,0,.25); }
+.ov-barra { background: navy; color: #fff; padding: calc(var(--k) * 5px) calc(var(--k) * 10px); }
+.ov-cuerpo { padding: calc(var(--k) * 14px) calc(var(--k) * 18px) calc(var(--k) * 14px); display: flex; flex-direction: column; gap: calc(var(--k) * 8px); }
+#ov_sub, #ov_pie { white-space: pre-line; }
+.losetas { display: flex; gap: calc(var(--k) * 14px); margin: calc(var(--k) * 4px) 0; }
+.loseta { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: calc(var(--k) * 6px); cursor: pointer;
+          background: #f0f0f0; border: 3px solid transparent; padding: calc(var(--k) * 10px); font-family: inherit; color: #000; }
+.loseta .letra { display: flex; align-items: center; justify-content: center; width: calc(var(--k) * 110px); height: calc(var(--k) * 110px);
+                 background: #fff; border: 3px outset #f2f2f2; font-family: Arial, sans-serif; font-weight: bold; font-size: calc(var(--k) * 80px); line-height: 1; }
+.loseta.x .letra { color: blue; } .loseta.o .letra { color: red; }
+.loseta.x .rot { color: blue; } .loseta.o .rot { color: red; }
+.loseta:hover { background: #e6e6ff; }
+.loseta.sel { border-color: navy; background: #dfe6ff; }
+.loseta.sel .letra { border-style: inset; }
+.loseta:focus-visible { outline: 2px dotted #000; outline-offset: 2px; }
+.ov-botones { display: flex; justify-content: flex-end; gap: calc(var(--k) * 8px); }
+.ov-botones .btn { min-width: calc(var(--k) * 100px); }
+
+#despedida { position: absolute; inset: 0; background: #f0f0f0; z-index: 50; display: flex; flex-direction: column;
+             align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px; }
